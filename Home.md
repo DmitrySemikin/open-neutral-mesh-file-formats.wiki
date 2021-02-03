@@ -51,6 +51,9 @@ additional format(s) for representation of non-linear elements.
   is going to be included. Simplicity of implementation is
   preferred over flexibility and richness.
 
+* Simplicity of implementation of reader is more important,
+  than simplicity of implementation of writer.
+
 * Formats are designed for the files to be created and read by
   computer rather than human. Text variants are going to be
   understandable by human, but many features, which could
@@ -61,17 +64,14 @@ additional format(s) for representation of non-linear elements.
   industrial scale models (i.e. big models), so they should be
   efficient enough in all the senses (This is also one of the
   reasons to introduce binary versions of all formats):
-  * performance of reading
-  * performance of writing
-  * storage efficiency
-  
-* Simplicity of implementation of reader is more important,
-  than simplicity of implementation of writer.
+  * performance of reading,
+  * performance of writing,
+  * storage efficiency.
 
-* Binary and text formats should be as close as possible
+* Binary and text formats should be as close as possible.
 
 * It is desireable, that more simple formats are proper subsets
-  of more complicated formats. I.g. Triangular mesh should be
+  of more complicated formats. E.g. Triangular Mesh should be
   compatible with Linear Mesh. Of course, it is not yet clear,
   if this objective can be fulfilled, because we will start
   with more simple formats and thus may overlook needs of more
