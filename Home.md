@@ -59,13 +59,12 @@ additional format(s) for representation of non-linear elements.
 
 * The formats are supposed to be useable with real life
   industrial scale models (i.e. big models), so they should be
-  efficient enough in all the senses:
+  efficient enough in all the senses (This is also one of the
+  reasons to introduce binary versions of all formats):
   * performance of reading
   * performance of writing
   * storage efficiency
-  This is also one of the reasons to introduce binary versions
-  of all formats.
-
+  
 * Simplicity of implementation of reader is more important,
   than simplicity of implementation of writer.
 
