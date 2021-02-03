@@ -5,6 +5,17 @@ exchange of meshes (as in FEM) between different SW packages.
 
 
 
+# Drafts of File Format Definitions #
+
+* Neutral Triangilar Mesh (Text) v1 - not yet started
+* Neutral Triangilar Mesh (Binary) v1 - not yet started
+* Neutral Linear Mesh (Text) v1 - not yet started
+* Neutral Linear Mesh (Binary) v1 - not yet started
+* Neutral Polyhedral Mesh (Text) v1 - not yet started
+* Neutral Polyhedral Mesh (Binary) - not yet started
+
+
+
 # Goals of the Project #
 
 Main goal of this project is to define several file formats,
@@ -32,6 +43,41 @@ text and binary.
 As further development one may consider also definition of
 additional format(s) for representation of non-linear elements.
 
+
+
+## Objectives for the Formats ##
+
+* The formats should be as simple as possible. Minimum features
+  is going to be included. Simplicity of implementation is
+  preferred over flexibility and richness.
+
+* Formats are designed for the files to be created and read by
+  computer rather than human. Text variants are going to be
+  understandable by human, but many features, which could
+  simplify understanding and manual authoring of such files
+  (like e.g. comments) will not be included.
+
+* The formats are supposed to be useable with real life
+  industrial scale models (i.e. big models), so they should be
+  efficient enough in all the senses:
+  * performance of reading
+  * performance of writing
+  * storage efficiency
+  This is also one of the reasons to introduce binary versions
+  of all formats.
+
+* Simplicity of implementation of reader is more important,
+  than simplicity of implementation of writer.
+
+* Binary and text formats should be as close as possible
+
+* It is desireable, that more simple formats are proper subsets
+  of more complicated formats. I.g. Triangular mesh should be
+  compatible with Linear Mesh. Of course, it is not yet clear,
+  if this objective can be fulfilled, because we will start
+  with more simple formats and thus may overlook needs of more
+  complicated formats. Besides it may contradict to the main
+  objective for these formats: simplicity.
 
 
 # Why this project? #
