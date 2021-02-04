@@ -81,3 +81,30 @@ additional format(s) for representation of non-linear elements.
 
 # Why this project? #
 
+I am not an Engineer, who's job is to do simulations all the time
+or to work with meshes. But it happened so, that from time to
+time I touch this area. First time it was about ten years back.
+That time I was wondering, why there is no common mesh format,
+which would be supported by many sw packages. Recently I was
+again involved in some engineering activity and in particular
+I neede some way to exchange meshes between different pieces
+of software. And I came to conclusion, that nothing has changed
+in the past ten years. There is still no common format, which
+could support exchange of discrtized geometry. The only exception
+is ubiquitous STL, which is supported by virtually all systems,
+but which is so poor on features, that it is not really feasible
+to use it in area of simulations (not to mention, that the
+representation is fahr from optimal).
+
+One of the attempts to standardise the format for meshes and 
+simulation data was UNV format (Ideas universal  format). In my opinion it is somwhat too complicated (I happened to implement
+reader for couple of types od datasets), but it was universal and open, which made it a good candidate for common use. And indeed,
+in certain cases I could successfully exchange meshes with this
+format. But the oroblem is, that recently the server, wgere the
+specification was hosted became unavailable and since then I
+could not find either any mirror or explanation, why the format
+description is not feely available anymore.
+
+So I decided, that probably no universal format exists because
+nobody ever started writing it. And then I decided to take the
+stand and created this repository on github. And here we are.
