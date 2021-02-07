@@ -33,6 +33,47 @@ e.g. to transfer prepared triangulation for the problems,
 which require triangular meshes.
 
 
+
+## Objectives ##
+
+(1.) As it was already mentioned before, the main objective of
+this format is to enable transfer of the triangulated geometry
+including important geometry features, like nodes, edges,
+faces or groups of those, from one software to another.
+
+(2.) Implementation of readers and writers should be as simple
+as possible. When compromise needs to be done, then simplicity
+of implementation if a reader is more important, then of writer.
+Ultimately it should be possible for the programmer, who never
+saw this format before, to implement reader in several hours.
+This should facilitate adoption of this format in both:
+official public software solutions and in inhouse one-shot
+ad-hoc solutions.
+
+(3.) The format should be more or less efficient (it
+should try to avoid redundancy, which one can see e.g. in
+STL format). But of course, if performance is really an issue,
+then binary version of this format should be used.
+
+(4.) The format will try follow the principles used by many
+software packages: first nodes are defined, then elements
+definition refer these nodes. Then other definitions refer
+to nodes and elements. On the other hand it is clear, that
+different packages differ in details (sometimes significantly),
+so it is simply impossible to match everyone.
+
+(5.) It is desireable, that text and binary versions of format
+are as close as possible (as long as it does not contradict
+major objectives).
+
+(6.) It is desireable, that this format is as close as possible
+to more complicated formats e.g. to Linear Mesh. In best
+case it should be absolute subset of Linear Mesh Format.
+
+
+## Required features ##
+
+
 ----------
 
 [Home](Home)
