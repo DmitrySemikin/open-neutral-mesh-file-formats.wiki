@@ -73,7 +73,23 @@ case it should be absolute subset of Linear Mesh Format.
 
 ## Required features ##
 
-(#) Representation of triangulated geometry.
+(#) Representation of triangulated geometry. We will go with
+the approach, where first the coordiates of nodes are defined
+and then elements (in our case triangles) are built by
+referencing the nodes.
+
+(#) To simplify reading we will require asserting number of
+elements for each list in the file (e.g. nodes and elements).
+
+(#) File should assert version of the format it uses. But to
+keep things simple I don't want to put it into the file content.
+Instead I suggest to put it into the file extension. This will
+require though, that the version is single simple number.
+But I think, it should not be a problem, because I don't expect,
+that many versions of the standard will be needed.
+
+(?) Theoretically requiring, that all fields are fixed width
+may simplify reading. Should we require it?
 
 
 ----------
