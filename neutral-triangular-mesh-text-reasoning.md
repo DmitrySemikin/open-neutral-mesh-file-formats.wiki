@@ -73,6 +73,8 @@ case it should be absolute subset of Linear Mesh Format.
 
 ## Required features ##
 
+(#) Representation of triangulated geometry.
+
 
 ----------
 
