@@ -43,8 +43,8 @@ faces or groups of those, from one software to another.
 
 (2.) Implementation of readers and writers should be as simple
 as possible. When compromise needs to be done, then simplicity
-of implementation if a reader is more important, then of writer.
-Ultimately it should be possible for the programmer, who never
+of implementation of a reader is more important, then of writer.
+Ultimately it should be possible for a programmer, who never
 saw this format before, to implement reader in several hours.
 This should facilitate adoption of this format in both:
 official public software solutions and in inhouse one-shot
@@ -55,7 +55,7 @@ should try to avoid redundancy, which one can see e.g. in
 STL format). But of course, if performance is really an issue,
 then binary version of this format should be used.
 
-(4.) The format will try follow the principles used by many
+(4.) The format will try to follow the principles used by many
 software packages: first nodes are defined, then elements
 definition refer these nodes. Then other definitions refer
 to nodes and elements. On the other hand it is clear, that
@@ -90,6 +90,83 @@ that many versions of the standard will be needed.
 
 (?) Theoretically requiring, that all fields are fixed width
 may simplify reading. Should we require it?
+
+
+
+## Discussion of particular features ##
+
+### File Encoding ###
+
+Originally I thought, that we should not need anycharacters
+except those needed to represent numbers. But then I realized,
+that to efficiently transfer element groups it would be very
+beneficial to be able to give a name to the groups (which can
+then be set to name of corresponding boundary condition etc.).
+
+So, probably having textual fields in the file may be
+acceptable. But we still should not forget, that simplicity
+of implementation of Reader is our main goal, so it will be
+required, that file uses only 1-byte characters and in
+particular only ASCII characters (further restrictions may
+be defined, for particular fields, which accept textual
+values).
+
+
+### Numbering of entities ###
+
+Having entity numbers explicitly in the file may offer
+certain advantages, among others:
+
+* Easier to read for human.
+* There is no question, if enumeration starts with 0 or 1.
+* It supports sparse enumeration, which is naturally
+  internally used by many systems (more or less logical
+  consequence from ability to delete entities).
+
+But exactly the latest point makes this feature not desirable
+for this format. Support of spart enumeration makes writing
+of reader more complicated.
+
+Giving up on using explicit entity numbers will make
+implementation of writers more complicated in certain
+situations, but as described in Objectives, simplicity
+of writing readers has priority.
+
+Conclusion: File format should not use explicit numeraiton
+of entities. Instead entities should be numerated according
+to their order.
+
+Possible exception is Groups of Elements, because those
+will most likely be identified not only by numerical ID,
+but also by textual name. Besides it is not expected, that
+the files will contain huge amount of groups (compared to
+nodes and elements), so use of maps is not expected to have
+significant performance implications.
+
+
+### Supported element types
+
+Initially my idea was, that this simpliest format should support
+only triangular elements. But then I realized, that it is not
+enough to fulfil all the objectives. Indeed, we want to be
+able to store information about important geometry features.
+But those features are not neccesserily defined by faces, but
+they may also be defined by edges or nodes. To be able to store
+this information in the file we need to be able to denote
+elements of these types in the mesh. As such, we have to support
+not only triangles as the elements, but also nodes and edges.
+So, the following element types will be supported by the file
+format:
+
+* nodes (defined by single node)
+* edges (defined by two nodes)
+* triangles (defined by three nodes)
+
+
+### Grouping of elements of different types ###
+
+TODO
+
 
 
 ----------
