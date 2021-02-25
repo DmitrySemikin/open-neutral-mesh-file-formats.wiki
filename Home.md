@@ -7,7 +7,8 @@ exchange of meshes (as in FEM) between different SW packages.
 
 # Drafts of File Format Definitions #
 
-* [Neutral Triangilar Mesh (Text) v1 - Draft. In Work](neutral-triangilar-mesh-text-v1)
+* Neutral Triangilar Mesh (Text) v1 - [Draft. In Work](neutral-triangilar-mesh-text-v1)
+  and [thoughts and reasoning about this standard.](neutral-triangular-mesh-text-reasoning)
 * Neutral Triangilar Mesh (Binary) v1 - not yet started
 * Neutral Linear Mesh (Text) v1 - not yet started
 * Neutral Linear Mesh (Binary) v1 - not yet started
