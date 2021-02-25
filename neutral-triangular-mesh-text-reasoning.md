@@ -112,6 +112,15 @@ be defined, for particular fields, which accept textual
 values).
 
 
+### Comments ###
+
+Parsing of comments makes writing of reader more complicated
+and calculation of offsets of beginnings of particular sections
+of the file virtually impossible.
+
+For this reason this file format does not support comments.
+
+
 ### Numbering of entities ###
 
 Having entity numbers explicitly in the file may offer
@@ -165,9 +174,48 @@ format:
 
 ### Grouping of elements of different types ###
 
+As it was discussed in another section we need to support
+multiple element types. This can be done in two ways:
+
+* Either one can mix all elements independently from its
+  type and for each element specify its type (either before
+  the list of nodes or in separate array).
+* Or elements of each type may be grouped together so that
+  each group contains only elements of one type.
+
+I believe, that from the point of view of simplicity of
+reader implementation it is favorable to use second approach.
+Firstly, if internal representation of the system, which
+reads the file uses separate storage for elements of each
+type, then it does not need to sort the lements while
+reading.
+
+Besides, if all the records in the list of elements have the
+same format, then it is easier to skip the section if it is
+needed.
+
+This approach introduces one question though: how to enumerate
+the elements: should the numbering be independent in each
+group or should it go through all the groups? This is
+important to be able to define groups of elements, which of
+course should be heterogeneous.
+
+I think, that numbering in each group should be independent.
+Than to reference some element one would need to provide not
+only its ID, but also its type. If some system would use
+such an approach for internal representation, then probably
+having auxiliary table of all elements with single numeration
+would provide some benefits, but for the needs of file format
+it does not seem to be neccessary.
+
+
+### Arbitrary width (separator driven) vs fixed width ###
+
 TODO
 
+### Sections ###
 
+TODO
 
 ----------
 
