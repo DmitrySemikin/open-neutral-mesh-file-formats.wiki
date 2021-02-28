@@ -211,7 +211,98 @@ it does not seem to be neccessary.
 
 ### Arbitrary width (separator driven) vs fixed width ###
 
-TODO
+When storing sequences of the numbers in a file one needs to
+decide, how to identify position of the numbers within the
+line.
+
+One approach is to use fixed width fields to store numbers.
+When this approach is used, then there is no need to
+introduce separators between the numbers. The benefit of this
+approach is that it is easy to read numbers from it:
+one just needs to read given number of bytes, then probably
+trim whitespaces, if they are allowed and then convert them
+to number. Another benefit is that it is possible to calculate
+location of any field or of the end of the list. There are
+still disadvantages: first, if the number is allowed to
+span across all the characters reserved for the field,
+then it may be not easy to read the file for human,
+as all the numbers may join to single line. Another disadvantage
+is that this format usually requires more space, then
+then one with separators. Finally big disadvantage of this
+format (IMO) is that one has to either specify precision
+of all fields in advance without giving any pssibility
+to imporove it in the future, if the precision needs to
+be higher, or if space needs to be saved. Alternatively one
+may add precision as a field of the file format somewhere
+in the file header. But this makes reading of such format
+more complicated.
+
+Another approach is to use some separator (e.g. whitespace or tab
+or comma). In this case one needs to read number until next
+separator is found. Usually this format is more readable and
+quires less space, then fixed width format. And probably most
+importantly, writer may freely decide, which precision to
+use for numbers and reader will naturally catch up by just
+reading till the next separator. The drawback
+is that one cannot calculate the offset of the particular field
+or of the end of the array. Sometimes to improve the readability
+the numbers re alligned. In this case the benefit related to
+the saved space becomes less prominent.
+
+We want to simplify the job of developers of file Reader. To
+acheive this we will use combined approach. All fields will be
+fixed width, but additionally one whitespace will be added at
+the beginning of each field. For the fields 2, 3, etc... it will
+serve as a separator and for the first field we will add it to
+unify format of the field and make it independent from its position
+in the line.
+
+There are three kinds of fields used in this file format. And they
+should have the following lengthes (for all the fields of this type
+within the file):
+
+* Integers. Used as group type id (file section id), and node ides.
+  I don't expect any of this numbers to exceed 1e12 in near future,
+  so all integers should have 12 digits (and one whitespce in front
+  of it).
+* Floating points. We want to support full precision of 64-bit
+  floating point numbers. It is "1." + 15 digits after the dot +
+  "e+" + 3 digits of exponent, which is 22 digits (or more precisely
+  22 places) in total, + 1 whitespace in front of the digit.
+* Text fields. All text fields should be 100 characters + 1 character
+  in front of the field.
+
+To improve readability of the file by a human it is not mandated to
+fill all the places with digits. It is also OK to pad the digits
+with whitespaces, which is especially relevant for integers to
+avoid padding with zeros on the left. For simplicity of reading by
+buth: humans and computers, then numbers should be right aligned
+(i.e. if padding with whitespaces is used it should be on the left
+from the number).
+
+One can argue, that having such a large field sizes for all numbers
+is a waste of space. But e.g. for floating point numbers, which are
+used only for the definition of nodes simple estimation gives:
+One node is defined by 3 numbers. Each needs 23 bytes + 1 byte for
+EOL. This is 70 bytes per one node. Reasonable size of the model,
+which I was working with is about 1e8 elements and it usually
+has significantly fewer nodes. But even for 1e8 nodes one would
+need 70 * 1e8 Bytes, which is ~ 7GB, which sounds like a reasonable
+number for me for such a big model. Besides, file written in this
+format will allow to ZIP it quite efficiently. And if the performance
+and space efficiency is really a problem (which is usually the case
+for these big models, one needs to switch to binary variant of this
+format).
+
+Notice: There is still an option to introduce in the header of the
+file an option (or several options), which would specify the precision
+used in this file. IMO this will unnecceserily complicate reading
+of the file, so I would probably give up this option for now.
+
+Notice: Declared precision of numbers in the file dictates, that
+readers must use at least 32 bit integers and at least 64 bit
+floating point numbers to read files of this format.
+
 
 ### Sections ###
 
