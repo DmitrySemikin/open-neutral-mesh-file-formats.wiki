@@ -287,7 +287,8 @@ One node is defined by 3 numbers. Each needs 23 bytes + 1 byte for
 EOL. This is 70 bytes per one node. Reasonable size of the model,
 which I was working with is about 1e8 elements and it usually
 has significantly fewer nodes. But even for 1e8 nodes one would
-need 70 * 1e8 Bytes, which is ~ 7GB, which sounds like a reasonable
+need 70 * 1e8 Bytes, which is ~ 7GB (it is only for nodes, of 
+course), which sounds like a reasonable
 number for me for such a big model. Besides, file written in this
 format will allow to ZIP it quite efficiently. And if the performance
 and space efficiency is really a problem (which is usually the case
@@ -300,8 +301,14 @@ used in this file. IMO this will unnecceserily complicate reading
 of the file, so I would probably give up this option for now.
 
 Notice: Declared precision of numbers in the file dictates, that
-readers must use at least 32 bit integers and at least 64 bit
+readers must use at least 64 bit integers and at least 64 bit
 floating point numbers to read files of this format.
+
+TODO: In fact most of the models used on normal workstations
+may be covered by 32 bit integers (up to 4e9 entities). But
+the requirement to support numbers up to 1e12 is dictated by the
+desire to avoid problems in near future, when computational and
+storage power further increases.
 
 
 ### Sections ###
